@@ -1,0 +1,403 @@
+[gd_scene load_steps=29 format=3 uid="uid://cvonl8ishscaf"]
+
+[ext_resource type="PackedScene" uid="uid://ctk12uwnfwsum" path="res://PoolTable.blend" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://bjaaxvwnc3ou6" path="res://Cue.blend" id="2_r0du0"]
+[ext_resource type="Script" uid="uid://b5cdp1ewqtf6v" path="res://Cue.gd" id="3_5tuhn"]
+[ext_resource type="PackedScene" uid="uid://7oi1rib4idg0" path="res://8Ball.blend" id="3_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://dabhiht5txfsn" path="res://SolidBall1.blend" id="4_sc1dx"]
+[ext_resource type="PackedScene" uid="uid://c2e0nbobvlvkt" path="res://StripeBall2.blend" id="5_kjvhd"]
+[ext_resource type="PackedScene" uid="uid://6kv3djnhia1m" path="res://SolidBall4.blend" id="6_5tuhn"]
+[ext_resource type="PackedScene" uid="uid://dqiv8ok0ctinm" path="res://StripeBall3.blend" id="7_2gh4u"]
+[ext_resource type="PackedScene" uid="uid://clvvm3ce8epo" path="res://SolidBall6.blend" id="8_devvj"]
+[ext_resource type="PackedScene" uid="uid://dctvwmh8fkqtp" path="res://StripeBall7.blend" id="9_3b0ty"]
+[ext_resource type="PackedScene" uid="uid://cmn3ta8eor7im" path="res://StripeBall5.blend" id="10_bg4s2"]
+[ext_resource type="PackedScene" uid="uid://cituo6ghabuls" path="res://StripeBall1.blend" id="11_hhcpw"]
+[ext_resource type="PackedScene" uid="uid://bg32c2pc1sv1l" path="res://StripeBall4.blend" id="12_mxvw5"]
+[ext_resource type="PackedScene" uid="uid://djpy3xhpho6hg" path="res://StripeBall6.blend" id="13_xrxkg"]
+[ext_resource type="PackedScene" uid="uid://do1s0bidmy6o0" path="res://SolidBall2.blend" id="14_sqvbp"]
+[ext_resource type="PackedScene" uid="uid://c8qjumxw0vxwt" path="res://SolidBall3.blend" id="15_hri7i"]
+[ext_resource type="PackedScene" uid="uid://b065p3od3iy8b" path="res://SolidBall5.blend" id="16_w3rk5"]
+[ext_resource type="PackedScene" uid="uid://b4ygv3ukiyiry" path="res://SolidBall7.blend" id="17_5mvff"]
+[ext_resource type="PackedScene" uid="uid://cn6dxiq658th" path="res://CueBall.blend" id="18_kjvhd"]
+[ext_resource type="Script" uid="uid://bguwafqqdsfuk" path="res://BallDeleater.gd" id="20_2gh4u"]
+[ext_resource type="Script" uid="uid://d0b8wthdtiy8b" path="res://CueBallRecovery.gd" id="21_devvj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kjvhd"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_kjvhd"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5tuhn"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5tuhn"]
+radius = 0.4
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kjvhd"]
+rough = true
+bounce = 0.7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kjvhd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5tuhn"]
+
+[node name="Main" type="Node3D"]
+
+[node name="PoolTable" parent="." instance=ExtResource("1_glv2v")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D"]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 37, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_kjvhd")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D2"]
+transform = Transform3D(41, 0, 0, 0, 1, 0, 0, 0, 45, 23, 0.5, 0)
+shape = SubResource("BoxShape3D_kjvhd")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D3"]
+transform = Transform3D(41, 0, 0, 0, 1, 0, 0, 0, 45, -23, 0.5, 0)
+shape = SubResource("BoxShape3D_kjvhd")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D4"]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 37, -46, 0.5, 0)
+shape = SubResource("BoxShape3D_kjvhd")
+
+[node name="StaticBody3D5" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D5"]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 37, 46, 0.5, 0)
+shape = SubResource("BoxShape3D_kjvhd")
+
+[node name="StaticBody3D6" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 37, 47.75, 2, 0)
+shape = SubResource("BoxShape3D_kjvhd")
+
+[node name="StaticBody3D7" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 37, -47.75, 2, 0)
+shape = SubResource("BoxShape3D_kjvhd")
+
+[node name="StaticBody3D8" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D8"]
+transform = Transform3D(-8.742278e-08, 0, 41, 0, 2, 0, -2, 0, -1.7921669e-06, 23, 2, 22.8)
+shape = SubResource("BoxShape3D_kjvhd")
+
+[node name="StaticBody3D9" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D9"]
+transform = Transform3D(-8.742278e-08, 0, 41, 0, 2, 0, -2, 0, -1.7921669e-06, 23, 2, -22.8)
+shape = SubResource("BoxShape3D_kjvhd")
+
+[node name="StaticBody3D10" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D10"]
+transform = Transform3D(-8.742278e-08, 0, 41, 0, 2, 0, -2, 0, -1.7921669e-06, -23, 2, 22.8)
+shape = SubResource("BoxShape3D_kjvhd")
+
+[node name="StaticBody3D11" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D11"]
+transform = Transform3D(-8.742278e-08, 0, 41, 0, 2, 0, -2, 0, -1.7921669e-06, -23, 2, -22.8)
+shape = SubResource("BoxShape3D_kjvhd")
+
+[node name="StaticBody3D12" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D12"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 23.5)
+shape = SubResource("WorldBoundaryShape3D_kjvhd")
+disabled = true
+
+[node name="StaticBody3D13" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D13"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -23.5)
+shape = SubResource("WorldBoundaryShape3D_kjvhd")
+disabled = true
+
+[node name="StaticBody3D14" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D14"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 48.5, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_kjvhd")
+disabled = true
+
+[node name="StaticBody3D15" type="StaticBody3D" parent="PoolTable"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoolTable/StaticBody3D15"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -48.5, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_kjvhd")
+disabled = true
+
+[node name="Cue" type="RigidBody3D" parent="."]
+transform = Transform3D(0.9659257, 0.258819, 0, -0.258819, 0.9659257, 0, 0, 0, 1, -67, 12, 0)
+collision_layer = 4
+collision_mask = 4
+mass = 0.53
+physics_material_override = SubResource("PhysicsMaterial_5tuhn")
+gravity_scale = 0.0
+script = ExtResource("3_5tuhn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 0)
+shape = SubResource("SphereShape3D_5tuhn")
+
+[node name="Cue" parent="Cue" instance=ExtResource("2_r0du0")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="8Ball" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, 0)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="8Ball"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="8Ball" parent="8Ball" instance=ExtResource("3_cm0pq")]
+
+[node name="Solid1" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 2, 0)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solid1"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="SolidBall1" parent="Solid1" instance=ExtResource("4_sc1dx")]
+
+[node name="Stripe2" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, -2)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stripe2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="StripeBall2" parent="Stripe2" instance=ExtResource("5_kjvhd")]
+
+[node name="Solid4" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, 2)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solid4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="SolidBall4" parent="Solid4" instance=ExtResource("6_5tuhn")]
+
+[node name="Stripe3" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.25, 2, 1)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stripe3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="StripeBall3" parent="Stripe3" instance=ExtResource("7_2gh4u")]
+
+[node name="Solid6" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.25, 2, -1)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solid6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="SolidBall6" parent="Solid6" instance=ExtResource("8_devvj")]
+
+[node name="Stripe7" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 2, 3)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stripe7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="StripeBall7" parent="Stripe7" instance=ExtResource("9_3b0ty")]
+
+[node name="Stripe5" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 2, 1)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stripe5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="StripeBall5" parent="Stripe5" instance=ExtResource("10_bg4s2")]
+
+[node name="Stripe1" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5, 2, -4)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stripe1"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="StripeBall1" parent="Stripe1" instance=ExtResource("11_hhcpw")]
+
+[node name="Stripe4" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5, 2, 2)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stripe4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="StripeBall4" parent="Stripe4" instance=ExtResource("12_mxvw5")]
+
+[node name="Stripe6" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5, 2, 0)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stripe6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="StripeBall6" parent="Stripe6" instance=ExtResource("13_xrxkg")]
+
+[node name="Solid2" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5, 2, 4)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solid2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="SolidBall2" parent="Solid2" instance=ExtResource("14_sqvbp")]
+
+[node name="Solid3" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 2, -1)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solid3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="SolidBall3" parent="Solid3" instance=ExtResource("15_hri7i")]
+
+[node name="Solid5" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 2, -3)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solid5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="SolidBall5" parent="Solid5" instance=ExtResource("16_w3rk5")]
+
+[node name="Solid7" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5, 2, -2)
+collision_layer = 3
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+linear_damp = 0.12
+angular_damp = 0.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solid7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="SolidBall7" parent="Solid7" instance=ExtResource("17_5mvff")]
+
+[node name="CueBall" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 2, 0)
+collision_layer = 5
+collision_mask = 5
+mass = 0.16
+physics_material_override = SubResource("PhysicsMaterial_kjvhd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CueBall"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_kjvhd")
+
+[node name="CueBall" parent="CueBall" instance=ExtResource("18_kjvhd")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.42261824, 0.9063078, 0, -0.9063078, 0.42261824, 0, 40, 30)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
+omni_range = 100.0
+omni_attenuation = 0.0
+
+[node name="BallRemover" type="Area3D" parent="."]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 50, 0, -3, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("20_2gh4u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BallRemover"]
+shape = SubResource("BoxShape3D_5tuhn")
+
+[node name="CueBallRecovery" type="Area3D" parent="."]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 50, 0, -3, 0)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("21_devvj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CueBallRecovery"]
+shape = SubResource("BoxShape3D_5tuhn")
